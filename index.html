@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajans2fe — Dijital Ajans</title>
+<meta name="description" content="Ajans2fe: İstanbul'daki işletmeler için web sitesi, sipariş uygulaması, sosyal medya, Google İşletme ve reklam hizmetleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mahalle esnafıyla aynı dili konuşan, net ve dürüst bir ajans
+   IDEA: dükkân tabelası — sokaktaki vitrin telefona taşınıyor
+   PICTURE: vitrinli bir dükkân, önünde telefonda aynı dükkânın sitesi, harita iğnesi ve beğeni balonları
+   COLOUR and TYPE: elektrik mavisi #1f4dff baskın, sarı #ffd400 vurgu, beyaz zemin; Sora + Inter
+   LAYOUT: tam genişlik bantlar, hero'da başlık üstte, büyük sahne altında; kartlar ızgara */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--soft:light-dark(#f2f5ff,#121a36);--ink:light-dark(#0b1024,#eef1ff);--mut:light-dark(#4d567a,#a6aed0);
+ --line:light-dark(#dfe5fb,#24305a);--blue:#1f4dff;--yel:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 21px Sora,system-ui,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo span{background:var(--blue);color:#fff;border-radius:9px;padding:2px 8px}
+.logo b{color:var(--blue)}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mut);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{filter:brightness(1.1)}
+.btn.yel{background:var(--yel);color:#0b1024}
+.btn.sec{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.btn:focus-visible,.faq summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:18px;color:#dfe6ff;margin:0 0 22px;max-width:32em}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.sec{border-color:#ffffff66;color:#fff}
+.scene{margin-top:clamp(24px,4vw,48px);position:relative;height:clamp(170px,36vw,440px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+
+.sec-h{margin-bottom:26px;max-width:760px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.sec-h p{color:var(--mut);margin:10px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{background:var(--soft);border:1px solid var(--line);border-radius:30px;padding:10px 18px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.card .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+.card ul li{margin:3px 0}
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--bg);border-radius:20px;padding:22px;border:1.5px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yel);color:#0b1024;font:800 18px Sora,system-ui,sans-serif;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
+.why li b{display:block;font-family:Sora,system-ui,sans-serif}
+.why li span{color:var(--mut);font-size:15px}
+.why .tick{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.founder{background:var(--blue);color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.founder .av{width:76px;height:76px;border-radius:50%;background:var(--yel);color:#0b1024;display:grid;place-items:center;font:800 28px Sora,system-ui,sans-serif;margin-bottom:14px}
+.founder h3{font-size:24px}
+.founder p{color:#dfe6ff;margin:8px 0 16px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font:700 18px Sora,system-ui,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mut);margin:10px 0 0;max-width:60em}
+.contact{background:var(--yel);color:#0b1024;border-radius:28px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+.contact p{margin:10px 0 0}
+.contact .act{display:flex;flex-direction:column;gap:10px}
+.contact .btn.o{border:1.5px solid #0b1024;color:#0b1024;background:transparent}
+.contact .num{text-align:center;font-size:14px;white-space:nowrap}
+footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.hero .top,.why,.contact{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .links{display:none}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{animation:none!important}}
+.float{animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+ <a class="logo" href="#top"><span>Ajans</span><b>2fe</b></a>
+ <div class="links"><a href="#hizmetler">Hizmetler</a><a href="#nasil">Nasıl çalışırız</a><a href="#neden">Neden biz</a><a href="#sss">SSS</a></div>
+ <a class="btn pri" href="#iletisim">Teklif al</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+ <div class="top">
+  <div><h1>Dükkânın sokakta, <em>müşterin telefonda.</em></h1></div>
+  <div><p>İstanbul'daki kafe, restoran, kasap, market ve üreticiler için web sitesi, sipariş uygulaması, sosyal medya ve Google'da görünürlük. Ne yapacağımızı baştan yazılı söyleriz, sürpriz ücret yok.</p>
+   <div class="cta"><a class="btn yel" href="https://wa.me/905330684168?text=Merhaba%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yaz</a><a class="btn sec" href="#hizmetler">Hizmetleri gör</a></div></div>
+ </div>
+ <div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet">
+  <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd7ff"/><stop offset="1" stop-color="#5c86ff"/></linearGradient></defs>
+  <rect x="0" y="408" width="1200" height="32" fill="#1438c4"/>
+  <!-- dükkân -->
+  <g transform="translate(120 70)">
+   <rect x="0" y="40" width="560" height="300" fill="url(#w)" rx="6"/>
+   <rect x="-14" y="0" width="588" height="70" rx="10" fill="#0b1024"/>
+   <text x="294" y="47" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="34" fill="#ffd400">MAHALLE FIRINI</text>
+   <path d="M-6 70 h572 l-20 46 h-532z" fill="#ff5a4e"/>
+   <g fill="#fff" opacity=".9"><path d="M14 70 h40 l-8 46 h-40z"/><path d="M110 70 h40 l-6 46 h-40z"/><path d="M206 70 h40 l-4 46 h-40z"/><path d="M302 70 h40 l-2 46 h-40z"/><path d="M398 70 h40 v46 h-40z"/><path d="M494 70 h40 l2 46 h-40z"/></g>
+   <rect x="34" y="140" width="300" height="180" rx="6" fill="url(#gl)"/>
+   <g fill="#ffd400"><circle cx="90" cy="268" r="26"/><circle cx="150" cy="276" r="20"/><rect x="200" y="250" width="90" height="40" rx="20"/></g>
+   <rect x="34" y="296" width="300" height="10" fill="#ffffff88"/>
+   <rect x="370" y="140" width="150" height="200" rx="6" fill="#1438c4"/><circle cx="500" cy="244" r="6" fill="#ffd400"/>
+   <rect x="392" y="160" width="106" height="30" rx="6" fill="#fff"/><text x="445" y="181" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="16" fill="#0b1024">AÇIK</text>
+  </g>
+  <!-- telefon -->
+  <g transform="translate(760 18)"><g class="float">
+   <rect x="0" y="0" width="220" height="410" rx="34" fill="#0b1024"/><rect x="12" y="14" width="196" height="382" rx="24" fill="#fff"/>
+   <rect x="12" y="14" width="196" height="96" rx="24" fill="#ff5a4e"/><rect x="12" y="80" width="196" height="30" fill="#ff5a4e"/>
+   <text x="110" y="70" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="18" fill="#fff">Mahalle Fırını</text>
+   <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="#0b1024">
+    <rect x="28" y="126" width="164" height="52" rx="12" fill="#f2f5ff"/><circle cx="52" cy="152" r="14" fill="#ffd400"/><text x="74" y="148" font-weight="700">Simit</text><text x="74" y="166" fill="#4d567a">₺20</text><rect x="150" y="140" width="30" height="24" rx="8" fill="#1f4dff"/><text x="165" y="157" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+    <rect x="28" y="188" width="164" height="52" rx="12" fill="#f2f5ff"/><circle cx="52" cy="214" r="14" fill="#ffb199"/><text x="74" y="210" font-weight="700">Poğaça</text><text x="74" y="228" fill="#4d567a">₺25</text><rect x="150" y="202" width="30" height="24" rx="8" fill="#1f4dff"/><text x="165" y="219" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+    <rect x="28" y="250" width="164" height="52" rx="12" fill="#f2f5ff"/><circle cx="52" cy="276" r="14" fill="#c9a46b"/><text x="74" y="272" font-weight="700">Ekmek</text><text x="74" y="290" fill="#4d567a">₺15</text><rect x="150" y="264" width="30" height="24" rx="8" fill="#1f4dff"/><text x="165" y="281" text-anchor="middle" fill="#fff" font-weight="700">+</text>
+   </g>
+   <rect x="28" y="326" width="164" height="46" rx="14" fill="#1f4dff"/><text x="110" y="355" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="15" fill="#fff">Sipariş ver</text>
+  </g></g>
+  <!-- harita iğnesi ve balonlar -->
+  <g transform="translate(1040 90)"><path d="M40 0 C62 0 80 18 80 40 C80 68 40 104 40 104 C40 104 0 68 0 40 C0 18 18 0 40 0z" fill="#ffd400"/><circle cx="40" cy="40" r="15" fill="#1f4dff"/></g>
+  <g transform="translate(990 250)"><rect width="150" height="54" rx="27" fill="#fff"/><text x="75" y="34" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="17" fill="#0b1024">Yol tarifi al</text></g>
+  <g transform="translate(690 300)"><rect width="104" height="46" rx="23" fill="#ffd400"/><text x="52" y="30" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="16" fill="#0b1024">❤ 128</text></g>
+ </svg></div>
+</div></header>
+
+<section class="band"><div class="in">
+ <div class="sec-h"><h2>Kimlerle çalışıyoruz?</h2><p>İnternette zayıf ama ürünü ve hizmeti iyi olan işletmelerle. Müşterisi mahallede, ama telefonda onu bulamayanlarla.</p></div>
+ <div class="who"><span>Kafe ve fırın</span><span>Restoran ve pide salonu</span><span>Kasap ve şarküteri</span><span>Market ve manav</span><span>Gıda üreticisi</span><span>Kuaför ve güzellik</span><span>Tamirci ve servis</span><span>Toptancı ve bayi</span></div>
+</div></section>
+
+<section class="band soft" id="hizmetler"><div class="in">
+ <div class="sec-h"><h2>Hizmetler</h2><p>Hepsini birden almak zorunda değilsin. İşletmene gereken neyse onunla başlarız.</p></div>
+ <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band" id="nasil"><div class="in">
+ <div class="sec-h"><h2>Nasıl çalışırız?</h2><p>Dört adım. Her adımın sonunda ne yaptığımızı sana gösteririz.</p></div>
+ <div class="steps">
+  <div class="step"><h3>Tanışma</h3><p>İşletmeni ziyaret eder ya da telefonda konuşuruz. Müşterin kim, nerede kayboluyor, bakarız.</p></div>
+  <div class="step"><h3>Yazılı teklif</h3><p>Ne yapacağımızı, ne zaman teslim edeceğimizi ve fiyatı tek sayfada yazarız.</p></div>
+  <div class="step"><h3>Kurulum</h3><p>Siteni, hesaplarını ve reklamlarını kurarız. Fotoğraf ve videoları gerekirse yerinde çekeriz.</p></div>
+  <div class="step"><h3>Takip</h3><p>Nasıl kullanacağını gösteririz. Sonuçları birlikte izler, gerekeni düzeltiriz.</p></div>
+ </div>
+</div></section>
+
+<section class="band soft" id="neden"><div class="in why">
+ <div>
+  <div class="sec-h"><h2>Neden Ajans2fe?</h2></div>
+  <ul>
+   <li><span class="tick">✓</span><div><b>Esnafın halinden anlarız</b><span>Kendi gıda markalarımızı yıllardır sahada yönetiyoruz. Teslimat, kasa, müşteri telefonu; hepsini biliyoruz.</span></div></li>
+   <li><span class="tick">✓</span><div><b>Ne alacağını baştan bilirsin</b><span>Yazılı teklif, net teslim tarihi. Bedava analiz vaadiyle seni oyalamayız.</span></div></li>
+   <li><span class="tick">✓</span><div><b>Kendi yazılımlarımız var</b><span>Sipariş uygulaması, adisyon ve yapay zekâ asistanını kendimiz geliştiriyoruz; hazır paketlere mahkûm değiliz.</span></div></li>
+   <li><span class="tick">✓</span><div><b>Muhatabın belli</b><span>Kurucuyla doğrudan konuşursun; işin başında da sonunda da aynı kişi.</span></div></li>
+  </ul>
+ </div>
+ <div class="founder">
+  <div class="av">FG</div>
+  <h3>Fehmi Gökyıldırım</h3>
+  <p>Kurucu. 2003–2013 arası pazarlamada çalıştı, 2013'ten beri kendi gıda ve teknoloji işlerini yürütüyor.</p>
+  <a class="btn yel" href="https://fehmi.ajans2fe.com">Fehmi'yi tanı</a>
+ </div>
+</div></section>
+
+<section class="band faq" id="sss"><div class="in">
+ <div class="sec-h"><h2>Sık sorulanlar</h2></div>
+ <div id="faq"></div>
+</div></section>
+
+<section class="band" id="iletisim"><div class="in"><div class="contact">
+ <div><h2>İşletmen için konuşalım.</h2><p>Gündüz sahadayız, akşam mutlaka dönüş yaparız. WhatsApp'tan işletmenin adını ve ne istediğini yazman yeterli.</p></div>
+ <div class="act"><a class="btn pri" href="https://wa.me/905330684168?text=Merhaba%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yaz</a><a class="btn o" href="tel:+905330684168">Ara</a><div class="num">0533 068 41 68 · İstanbul</div></div>
+</div></div></section>
+<footer><span>© <span id="yr"></span> Ajans2fe · İstanbul</span><span>Kurucu: <a href="https://fehmi.ajans2fe.com">Fehmi Gökyıldırım</a> · Ürünümüz: <a href="https://meydanlive.com">Meydan Live</a></span></footer>
+
+<script>
+{
+const I={web:'<path d="M3 5h18v14H3z"/><path d="M3 9h18M7 7h.01M10 7h.01"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',soc:'<path d="M7 10v4M12 7v10M17 4v16"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/>'};
+const S=[
+ ['web','Web sitesi','Telefonda düzgün açılan, Google\'da bulunan site.',['Menü, ürün ve fiyat sayfaları','WhatsApp ve arama düğmesi','Alan adı ve SSL kurulumu']],
+ ['app','Sipariş uygulaması','Müşterin menüne telefondan bakıp sipariş verir.',['Kendi markanla, komisyonsuz sipariş','Paket servis ve gel-al','Siparişler WhatsApp\'ına ya da paneline düşer']],
+ ['soc','Sosyal medya','Instagram, Facebook ve TikTok hesaplarının kurulumu ve yönetimi.',['Hesap açılışı ve profil düzeni','Paylaşım takvimi ve tasarımlar','Yerinde video çekimi']],
+ ['map','Google İşletme ve reklam','Haritada görün, bölgendeki müşteriye reklamla ulaş.',['Google İşletme profili kurulumu','Google ve Meta reklamları','Bütçeyi sen belirlersin']],
+ ['pen','Logo ve kurumsal kimlik','Tabelandan Instagram\'ına aynı görünüm.',['Logo ve renkler','Menü ve broşür tasarımı','İlk paylaşım şablonları']],
+ ['bot','Yapay zekâ asistanı','Telefona ve mesajlara sen meşgulken o cevap verir.',['Sipariş ve randevu alma','Sık sorulanları yanıtlama','Sana özet gönderme']]
+];
+document.getElementById('svc').innerHTML=S.map(([i,t,d,l])=>`<div class="card"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const F=[
+ ['Fiyatlar ne kadar?','İşin kapsamına göre değişiyor. Tanıştıktan sonra ne yapacağımızı ve fiyatı tek sayfada yazılı veririz; onaylamadan iş başlamaz.'],
+ ['Ne kadar sürede hazır olur?','Basit bir web sitesi ve Google İşletme profili genellikle birkaç gün içinde hazır olur. Sipariş uygulaması gibi işlerde tarihi teklifte yazarız.'],
+ ['Sosyal medyayı ben de yönetebilir miyim?','Evet. İstersen hesapları kurar, nasıl paylaşım yapacağını gösteririz; istersen yönetimi biz üstleniriz.'],
+ ['Sadece İstanbul\'da mı çalışıyorsunuz?','Yerinde çekim ve ziyaret İstanbul\'da. Web sitesi, uygulama ve reklam işlerini Türkiye\'nin her yerine uzaktan yapabiliriz.']
+];
+document.getElementById('faq').innerHTML=F.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
